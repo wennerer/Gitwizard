@@ -1,2 +1,2 @@
 #!/bin/bash
-git commit --amend
+git push
