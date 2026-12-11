@@ -176,7 +176,7 @@ var dest,source,source1 : string;
      DirectoryDialog.Free;
     end;
 
-  //delete gw_commands.xml
+   //delete gw_commands.xml
    deletefile(IncludeTrailingPathDelimiter(LazarusIDE.GetPrimaryConfigPath)+ 'gw_commands.xml');
    deletefile(IncludeTrailingPathDelimiter(LazarusIDE.GetPrimaryConfigPath)+ 'gw_options.xml');
   //delete commandbashfolder
@@ -267,14 +267,16 @@ begin
     DeleteAFolder(dest);
     sleep(200);
 
+   //copy all commandfiles into backup folder
+    CopyAFolder(pathtobashes,Dest);
+
    //copy gw_commands.xml into backup folder
     if not copyfile(IncludeTrailingPathDelimiter(LazarusIDE.GetPrimaryConfigPath)+ 'gw_commands.xml',Dest+PathDelim+'gw_commands.xml')
      then showmessage(rs_gw_commands);
     if not copyfile(IncludeTrailingPathDelimiter(LazarusIDE.GetPrimaryConfigPath)+ 'gw_options.xml',Dest+PathDelim+'gw_options.xml')
      then showmessage('gw_options not found');
 
-    //copy all commandfiles into backup folder
-    CopyAFolder(pathtobashes,Dest);
+
     end
    else showmessage(rs_gw_commands);
  end;

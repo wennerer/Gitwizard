@@ -12,7 +12,7 @@ uses
   XMLWrite, XPath, process, Contnrs, gettext, StrUtils, newcommand, input_form,
   options_form, Translations, ProjectIntf, gw_highlighter, LCLType, Graphics,
   gw_rsstrings, move_button, info_form, output_form, newtab,
-  move_toatab, new_properties, Types, new_tabproperties, ProjectOpened;
+  move_toatab, new_properties, Types, new_tabproperties, ProjectOpened, PackageIntf;
 
 const
  WithDialog = 0;
@@ -263,7 +263,7 @@ end;
 { TFrame1 }
 
 constructor TFrame1.Create(AOwner: TComponent);
-var PathToEnviro     : string;
+var Pkg: TIDEPackage;
 begin
  inherited Create(AOwner);
  setlength(CommandList,1);
@@ -276,8 +276,9 @@ begin
  gitignore.Align          := alTop;
  FOwnBackupFile           := '';
 
- PathToEnviro    := IncludeTrailingPathDelimiter(LazarusIDE.GetPrimaryConfigPath)+'packagefiles.xml';
- PathToGitWizard := ReadPathToDir(PathToEnviro,'/CONFIG/UserPkgLinks//*[Name[@Value="laz_gitwizard"]]/Filename/@*');
+ Pkg := PackageEditingInterface.FindPackageWithName('laz_gitwizard');
+ if Pkg <> nil then
+    PathToGitWizard := ExcludeTrailingPathDelimiter(ExtractFilePath(Pkg.Filename));
 
  FFirst    := true;
  FSynHl    := TgwHighlighter.Create(Self);
@@ -549,10 +550,8 @@ begin
   end;
 end;
 
-
+//Schreiben in Form.Options
 procedure TFrame1.SetPathToGitDirectory(aPath : string);
-//var Doc               : TXMLDocument;
-  //  RootNode,OptionsNode,LastNode,TabNode,OwnFileNode,ArgumentNode: TDOMNode;
 begin
  FOldProjectDir := PathToGitDirectory;
  if PathToGitDirectory = '' then exit;
@@ -561,38 +560,6 @@ begin
  Checkgitinit;
  Checkgitignore;
  WriteValues;
- (*
- try
-    Doc := TXMLDocument.Create;
-
-    RootNode := Doc.CreateElement('Options');
-    Doc.Appendchild(RootNode);
-    RootNode:= Doc.DocumentElement;
-
-    OptionsNode := Doc.CreateElement('Editor');
-    TDOMElement(OptionsNode).SetAttribute('Editor',unicodestring(FEditor));
-    RootNode.Appendchild(OptionsNode);
-
-    LastNode := Doc.CreateElement('Last');
-    TDOMElement(LastNode).SetAttribute('Last',unicodestring(PathToGitDirectory));
-    RootNode.Appendchild(LastNode);
-
-    TabNode := Doc.CreateElement('Tabsheet');
-    TDOMElement(TabNode).SetAttribute('TabCaptions',unicodestring(FTabCaptions));
-    RootNode.Appendchild(TabNode);
-
-    OwnFileNode := Doc.CreateElement('OwnFile');
-    TDOMElement(OwnFileNode).SetAttribute('OwnFile',unicodestring(FOwnBackupFile));
-    RootNode.Appendchild(OwnFileNode);
-
-    ArgumentNode := Doc.CreateElement('Arguments');
-    TDOMElement(ArgumentNode).SetAttribute('Arguments',unicodestring(FArguments));
-    RootNode.Appendchild(ArgumentNode);
-
-    writeXMLFile(Doc,IncludeTrailingPathDelimiter(LazarusIDE.GetPrimaryConfigPath)+'gw_options.xml');
-  finally
-    Doc.Free;
-  end;  *)
 end;
 
 procedure TFrame1.AdjustTheButtons;

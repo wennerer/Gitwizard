@@ -1,2 +1,2 @@
 #!/bin/bash
-git log branch
+git push --force-with-lease

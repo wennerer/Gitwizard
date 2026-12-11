@@ -170,6 +170,7 @@ object Frame1: TFrame1
     Alignment = taLeftJustify
     BevelColor = clSilver
     Color = clWhite
+    ParentBackground = False
     ParentColor = False
     ParentShowHint = False
     ShowHint = True
@@ -187,10 +188,10 @@ object Frame1: TFrame1
     Width = 304
     Anchors = [akTop, akLeft, akRight]
     AutoSize = False
-    OnKeyDown = InputKeyDown
     ParentShowHint = False
     ShowHint = True
     TabOrder = 2
+    OnKeyDown = InputKeyDown
   end
   object SpeedButton_SingleInput: TSpeedButton
     AnchorSideLeft.Control = Input

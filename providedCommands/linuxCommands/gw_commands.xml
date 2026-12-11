@@ -180,4 +180,49 @@
     <Hint>Show changes in a specific file in different branches</Hint>
     <NeedsInput>true</NeedsInput>
   </Tabsheet_1_Commandbutton11>
+  <Tabsheet_2_Commandbutton0>
+    <Caption>git remote add origin an@adress</Caption>
+    <Filename>git_remote_add_origin</Filename>
+    <Hint>Adds a new remote repository</Hint>
+    <NeedsInput>true</NeedsInput>
+  </Tabsheet_2_Commandbutton0>
+  <Tabsheet_2_Commandbutton1>
+    <Seperator>Seperator1</Seperator>
+  </Tabsheet_2_Commandbutton1>
+  <Tabsheet_2_Commandbutton2>
+    <Caption>git remote set-url origin an@adress</Caption>
+    <Filename>git_remote_seturl_origin</Filename>
+    <Hint>Changes an existing remote repository URL</Hint>
+    <NeedsInput>true</NeedsInput>
+  </Tabsheet_2_Commandbutton2>
+  <Tabsheet_2_Commandbutton3>
+    <Caption>git branch -M main</Caption>
+    <Filename>git_branchM_main</Filename>
+    <Hint>Move/Rename a branch, together with its config</Hint>
+    <NeedsInput>false</NeedsInput>
+  </Tabsheet_2_Commandbutton3>
+  <Tabsheet_2_Commandbutton4>
+    <Caption>git push -u origin main</Caption>
+    <Filename>git_pushu_origin_main</Filename>
+    <Hint>Upload local repository content to a remote repository</Hint>
+    <NeedsInput>false</NeedsInput>
+  </Tabsheet_2_Commandbutton4>
+  <Tabsheet_2_Commandbutton5>
+    <Seperator>Seperator5</Seperator>
+  </Tabsheet_2_Commandbutton5>
+  <Tabsheet_2_Commandbutton6>
+    <Caption>git pull origin main</Caption>
+    <Filename>git_pull_origin_main</Filename>
+    <Hint>Fetch and download content from a remote repository</Hint>
+    <NeedsInput>false</NeedsInput>
+  </Tabsheet_2_Commandbutton6>
+  <Tabsheet_2_Commandbutton7>
+    <Seperator>Seperator7</Seperator>
+  </Tabsheet_2_Commandbutton7>
+  <Tabsheet_2_Commandbutton8>
+    <Caption>git clone an adress</Caption>
+    <Filename>git_clone</Filename>
+    <Hint>Clones a repository into a newly created directory</Hint>
+    <NeedsInput>true</NeedsInput>
+  </Tabsheet_2_Commandbutton8>
 </CommandButtons>
